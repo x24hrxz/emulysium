@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Emulysium is a private, non-commercial iOS project for running games locally. Learn about the Minecraft Java Edition integration and how account data is handled.">
+<title>Emulysium for iOS</title>
+<link rel="icon" href="arc.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:#f7f6f3;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,nav,footer{width:min(1080px,90%);margin:auto}
+a{color:#e7c486;text-underline-offset:4px}
+nav,footer,nav a{display:flex;align-items:center;gap:24px}
+nav{height:84px;font-size:15px}
+nav a{gap:10px;color:#dadadc;text-decoration:none}
+nav a:hover{color:#e7c486}
+nav a:first-child{font-weight:600;color:white;margin-right:auto;font-size:18px}
+header{display:flex;align-items:center;position:relative;overflow:hidden;border-radius:24px;background:#191b20;isolation:isolate;padding:6%;min-height:390px}
+header div{width:54%}
+header svg{position:absolute;width:54%;height:100%;right:0;top:0;z-index:-1}
+h1,h2,p{margin:0}
+h1 img{display:block;width:min(100%,410px);margin:8px 0 14px -1.5%}
+small{color:#e7c486;font-size:15px;font-weight:500}
+p{color:#c0c2ca}
+header p{max-width:440px;font-size:19px}
+section{display:grid;grid-template-columns:32% 1fr;gap:5%;padding:52px 3%;border-bottom:1px solid #303138}
+h2{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.25}
+p+p{margin-top:16px}
+strong{color:#f1efea;font-weight:600}
+footer{justify-content:space-between;padding:32px 3% 48px;font-size:14px;color:#a7a9b2}
+@media(max-width:740px){
+nav{gap:16px;height:68px;font-size:14px}
+nav a:first-child{font-size:16px;gap:6px}
+header{display:block;padding:26px 7% 0}
+header div{width:100%}
+header p{font-size:16px}
+header svg{position:static;width:116.4%;height:auto;margin:-8px -8.2% 0;display:block}
+section,footer{display:block;padding:32px 2%}
+h2{margin-bottom:18px;font-size:24px}
+footer a{display:block;margin-top:12px}
+}
+</style>
+<nav><a href="./"><img src="arc.svg" alt="" width="32">Emulysium</a><a href="#minecraft">Minecraft</a><a href="#privacy">Privacy</a></nav>
+<main>
+<header>
+<div><small>Personal project for iOS</small>
+<h1><img src="wordmark.svg" alt="Emulysium"></h1>
+<p>A private game launcher for iPhone. It runs Windows games locally and is adding support for Minecraft Java Edition.</p></div>
+<svg viewBox="0 0 560 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<radialGradient id="sky"><stop stop-color="#514335"/><stop offset="1" stop-color="#191b20"/></radialGradient>
+<linearGradient id="fade"><stop stop-color="#191b20"/><stop offset=".4" stop-color="#191b20" stop-opacity="0"/></linearGradient>
+</defs>
+<circle cx="300" cy="207" r="265" fill="url(#sky)"/>
+<g fill="none" stroke="#e7c486"><circle cx="300" cy="207" r="154" opacity=".5"/><circle cx="300" cy="207" r="177" opacity=".12"/></g>
+<g fill="#fff1cd"><circle cx="300" cy="53" r="3"/><circle cx="109" cy="131" r="1.7"/><circle cx="212" cy="69" r="1"/><circle cx="449" cy="100" r="1.5"/><circle cx="490" cy="177" r="1"/><circle cx="380" cy="108" r="1.2"/><circle cx="166" cy="205" r="1.3"/></g>
+<image href="arc.svg" x="200" y="88" width="200" height="200"/>
+<path fill="#49413a" d="M0 235L110 212 201 273 220 266 289 302 356 276 382 280 506 206 560 230V400H0Z"/>
+<path fill="#303035" d="M0 189L102 239 140 233 297 327 400 282 418 283 560 211V400H0Z"/>
+<path fill="#21242a" d="M0 240L136 270 233 322 290 332 471 266 560 261V400H0Z"/>
+<path fill="#15171b" d="M0 293L65 282 241 341 310 351 468 309 560 276V400H0Z"/>
+<path fill="url(#fade)" d="M0 0H560V400H0Z"/>
+</svg>
+</header>
+<section id="minecraft"><h2>Minecraft Java Edition</h2><div>
+<p>The goal is to play single-player worlds on an iPhone using an ARM64 Java runtime. The integration is in development. Game installations and worlds stay on the device.</p>
+<p><strong>Why API access is needed</strong><br>Emulysium uses Microsoft sign-in and Xbox authentication to request a Minecraft session, check Java Edition ownership and retrieve the player's profile. Offline play is intended for previously verified accounts with the required game files already installed.</p>
+<p>This is a non-commercial project for personal use. This page offers no launcher downloads, game files or account sign-in.</p>
+</div></section>
+<section id="privacy"><h2>Privacy</h2><div>
+<p><strong>Account data</strong><br>Sign-in takes place on Microsoft's site. Emulysium uses the OAuth authorization code flow with PKCE and never asks for a Microsoft password. The app stores tokens and verified account details in the iOS Keychain. Signing out removes the selected account from the app. Local worlds remain on the device.</p>
+<p><strong>Connections</strong><br>Account requests go to Microsoft, Xbox and Minecraft Services. The optional PC companion provides local network file access and can receive diagnostics when enabled. It is separate from the Microsoft sign-in flow.</p>
+<p><strong>This website</strong><br>There are no analytics scripts, forms or advertising cookies on this page. GitHub Pages hosts the site and may log connection information according to <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+</div></section>
+</main>
+<footer><span>Independent project. Unaffiliated with Mojang or Microsoft.</span><a href="https://github.com/x24hrxz/emulysium">Website repository</a></footer>
+</html>
